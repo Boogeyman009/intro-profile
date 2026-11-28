@@ -15,6 +15,7 @@ export interface Education {
   institution: string;
   year: string;
   details: string;
+  highlights?: string[];
 }
 
 export interface Stat {

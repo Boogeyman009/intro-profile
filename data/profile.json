@@ -123,16 +123,25 @@
     {
       "id": "1",
       "degree": "B.Tech. in Civil Engineering",
-      "institution": "NIT Jamshedpur",
+      "institution": "National Institute of Technology (NIT) Jamshedpur, Jharkhand",
       "year": "2022",
-      "details": "CGPA: 7.32"
+      "details": "CGPA: 7.32 / 10",
+      "highlights": [
+        "Four-year undergraduate program at an Institute of National Importance.",
+        "Coursework included structural analysis, geotechnical engineering, surveying, and engineering mathematics.",
+        "Built analytical thinking and project discipline that later supported a move into software engineering and system design."
+      ]
     },
     {
       "id": "2",
-      "degree": "XII",
+      "degree": "Higher Secondary (Class XII)",
       "institution": "DAV Public School, Dhanbad, Jharkhand",
       "year": "2017",
-      "details": ""
+      "details": "Science stream",
+      "highlights": [
+        "Completed higher secondary education with a focus on physics, chemistry, and mathematics.",
+        "Foundation for undergraduate engineering studies at NIT Jamshedpur."
+      ]
     }
   ]
 }

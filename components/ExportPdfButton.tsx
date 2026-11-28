@@ -120,6 +120,10 @@ export default function ExportPdfButton({
     for (const edu of profile.education) {
       const line = `${edu.degree} — ${edu.institution}${edu.details ? ` (${edu.details})` : ""} · ${edu.year}`;
       y = wrapText(doc, line, margin, y, contentWidth, 4.5) + 1;
+      for (const highlight of edu.highlights ?? []) {
+        y = wrapText(doc, `• ${highlight}`, margin + 4, y, contentWidth - 4, 4.5) + 0.5;
+      }
+      y += 1;
     }
 
     const filename = `${profile.name.replace(/\s+/g, "_")}_Profile.pdf`;

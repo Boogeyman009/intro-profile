@@ -146,8 +146,38 @@ export default function AdminEditor() {
       institution: "",
       year: "",
       details: "",
+      highlights: [""],
     };
     setProfile({ ...profile, education: [...profile.education, newEdu] });
+  }
+
+  function updateEducationHighlight(eduIndex: number, hlIndex: number, value: string) {
+    if (!profile) return;
+    const updated = [...profile.education];
+    const highlights = [...(updated[eduIndex].highlights ?? [])];
+    highlights[hlIndex] = value;
+    updated[eduIndex] = { ...updated[eduIndex], highlights };
+    setProfile({ ...profile, education: updated });
+  }
+
+  function addEducationHighlight(eduIndex: number) {
+    if (!profile) return;
+    const updated = [...profile.education];
+    updated[eduIndex] = {
+      ...updated[eduIndex],
+      highlights: [...(updated[eduIndex].highlights ?? []), ""],
+    };
+    setProfile({ ...profile, education: updated });
+  }
+
+  function removeEducationHighlight(eduIndex: number, hlIndex: number) {
+    if (!profile) return;
+    const updated = [...profile.education];
+    updated[eduIndex] = {
+      ...updated[eduIndex],
+      highlights: (updated[eduIndex].highlights ?? []).filter((_, i) => i !== hlIndex),
+    };
+    setProfile({ ...profile, education: updated });
   }
 
   function removeEducation(index: number) {
@@ -437,9 +467,29 @@ export default function AdminEditor() {
                   <input
                     value={edu.details}
                     onChange={(e) => updateEducation(i, "details", e.target.value)}
+                    placeholder="CGPA, board, stream, etc."
                   />
                 </div>
               </div>
+              <label style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>
+                HIGHLIGHTS
+              </label>
+              {(edu.highlights ?? []).map((hl, j) => (
+                <div key={j} style={{ display: "flex", gap: "0.5rem", marginBottom: "0.5rem" }}>
+                  <input
+                    value={hl}
+                    onChange={(e) => updateEducationHighlight(i, j, e.target.value)}
+                    placeholder="Coursework, achievements, activities..."
+                    style={{ flex: 1 }}
+                  />
+                  <button className="btn btn-danger" onClick={() => removeEducationHighlight(i, j)}>
+                    ✕
+                  </button>
+                </div>
+              ))}
+              <button className="btn btn-add" onClick={() => addEducationHighlight(i)}>
+                + Add Highlight
+              </button>
             </div>
           ))}
           <button className="btn btn-add" onClick={addEducation}>

@@ -172,17 +172,26 @@ export default function ProfileView({
 
       <AnimatedSection id="education" className="section" delay={350}>
         <h2 className="section-title">Education</h2>
-        <div className="card">
+        <div className="edu-list">
           {profile.education.map((edu, i) => (
-            <div key={edu.id} className="edu-item edu-item--animated" style={{ animationDelay: `${i * 80}ms` }}>
-              <div>
-                <div className="edu-degree">{edu.degree}</div>
-                <div className="edu-institution">
-                  {edu.institution}
-                  {edu.details && ` · ${edu.details}`}
+            <div key={edu.id} className="card edu-card edu-item--animated" style={{ animationDelay: `${i * 80}ms` }}>
+              <div className="edu-header">
+                <div>
+                  <div className="edu-degree">{edu.degree}</div>
+                  <div className="edu-institution">{edu.institution}</div>
+                  {edu.details && <div className="edu-details">{edu.details}</div>}
                 </div>
+                <span className="edu-year">{edu.year}</span>
               </div>
-              <span className="edu-year">{edu.year}</span>
+              {edu.highlights && edu.highlights.length > 0 && (
+                <ul className="exp-highlights edu-highlights">
+                  {edu.highlights.map((highlight, j) => (
+                    <li key={j} style={{ animationDelay: `${j * 40}ms` }}>
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>
