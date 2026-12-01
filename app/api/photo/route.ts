@@ -29,7 +29,7 @@ async function fileFromPublic(): Promise<{ bytes: Buffer; type: string } | null>
 }
 
 function fromDataUrl(photo: string): { bytes: Buffer; type: string } | null {
-  const match = photo.match(/^data:(image\/[\w+.-]+);base64,(.+)$/s);
+  const match = photo.match(/^data:(image\/[\w+.-]+);base64,([\s\S]+)$/);
   if (!match) return null;
   return { bytes: Buffer.from(match[2], "base64"), type: match[1] };
 }
@@ -37,7 +37,7 @@ function fromDataUrl(photo: string): { bytes: Buffer; type: string } | null {
 export async function GET() {
   const file = await fileFromPublic();
   if (file) {
-    return new NextResponse(file.bytes, {
+    return new NextResponse(new Uint8Array(file.bytes), {
       headers: {
         "Content-Type": file.type,
         "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
@@ -49,7 +49,7 @@ export async function GET() {
     const profile = await getProfile();
     const embedded = profile.photo ? fromDataUrl(profile.photo) : null;
     if (embedded) {
-      return new NextResponse(embedded.bytes, {
+      return new NextResponse(new Uint8Array(embedded.bytes), {
         headers: {
           "Content-Type": embedded.type,
           "Cache-Control": "public, max-age=3600",
