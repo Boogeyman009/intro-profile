@@ -1,25 +1,14 @@
 "use client";
 
-const CATEGORY_META: Record<string, { icon: string; color: string }> = {
-  "Programming & Frameworks": { icon: "⌨", color: "#6366f1" },
-  "Backend & System Design": { icon: "⚡", color: "#22d3ee" },
-  "Cloud, DevOps & AI": { icon: "☁", color: "#a78bfa" },
-  "Databases": { icon: "◫", color: "#34d399" },
-  "Tools & Practices": { icon: "◈", color: "#fbbf24" },
-};
-
-function getMeta(category: string) {
-  return CATEGORY_META[category] ?? { icon: "◆", color: "#818cf8" };
-}
+import { getSkillCategoryMeta, orderedSkillGroups } from "@/lib/skillGroups";
 
 export default function SkillExplorer({ skills }: { skills: Record<string, string[]> }) {
-  const categories = Object.keys(skills);
+  const groups = orderedSkillGroups(skills);
 
   return (
     <div className="skills-bento">
-      {categories.map((category, catIndex) => {
-        const { icon, color } = getMeta(category);
-        const items = skills[category];
+      {groups.map(([category, items], catIndex) => {
+        const { icon, color } = getSkillCategoryMeta(category);
 
         return (
           <div

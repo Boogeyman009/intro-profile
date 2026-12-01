@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const SECTIONS = [
-  { id: "about", label: "About Me" },
+  { id: "about", label: "About" },
   { id: "stats", label: "Impact" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },

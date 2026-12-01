@@ -3,9 +3,11 @@ export function ThemeScript() {
     (function () {
       try {
         var stored = localStorage.getItem("theme");
-        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", stored || preferred);
-      } catch (e) {}
+        var theme = (stored === "light" || stored === "dark") ? stored : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
     })();
   `;
 

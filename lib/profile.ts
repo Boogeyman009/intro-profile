@@ -41,6 +41,8 @@ export interface Profile {
   skills: Record<string, string[]>;
   strengths: string[];
   education: Education[];
+  /** Short list of role/stack terms for ATS parsing and on-page core competencies */
+  keywords?: string[];
 }
 
 const PROFILE_PATH = path.join(process.cwd(), "data", "profile.json");

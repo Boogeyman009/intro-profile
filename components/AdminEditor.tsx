@@ -297,6 +297,22 @@ export default function AdminEditor() {
                 rows={5}
               />
             </div>
+            <div className="form-group">
+              <label>Core competencies (comma-separated, ATS)</label>
+              <textarea
+                value={(profile.keywords ?? []).join(", ")}
+                onChange={(e) =>
+                  setProfile({
+                    ...profile,
+                    keywords: e.target.value
+                      .split(",")
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  })
+                }
+                rows={3}
+              />
+            </div>
           </div>
         </div>
 

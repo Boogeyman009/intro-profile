@@ -50,8 +50,14 @@ Open [http://localhost:3000/admin](http://localhost:3000/admin) to edit your pro
 Works on Vercel, Netlify, or any Node.js host:
 
 ```bash
+git pull
+npm ci
 npm run build
 npm start
 ```
 
-Note: On serverless platforms, file writes to `data/profile.json` may not persist between deploys. For production editing, consider connecting a database or using environment-based storage.
+**Profile photo:** `data/profile.json` references `public/profile-photo.png`. That file must be in the repo and deployed with the app (a 404 on `/profile-photo.png` means the image was not copied to the server).
+
+**Live updates:** push commits to `origin`, then rebuild on the host (`git pull` + `npm run build`). Editing only the local machine does not change production until you push and redeploy.
+
+Note: On serverless platforms, file writes to `data/profile.json` and `public/` may not persist between deploys. For production editing there, use external storage or a database.

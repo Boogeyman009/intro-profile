@@ -4,6 +4,7 @@ out/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+certs/
 
 # Uploaded photos (keep directory, ignore files)
 public/uploads/*

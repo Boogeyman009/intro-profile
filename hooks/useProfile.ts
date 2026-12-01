@@ -12,16 +12,28 @@ export function useProfile(initial?: Profile) {
     setLoading(true);
     try {
       const res = await fetch("/api/profile", { cache: "no-store" });
-      const data = await res.json();
-      setProfile(data);
-      setLastUpdated(new Date());
+      if (!res.ok) {
+        setProfile(null);
+        return;
+      }
+      const data = (await res.json()) as Profile;
+      if (data && typeof data === "object" && "name" in data) {
+        setProfile(data);
+        setLastUpdated(new Date());
+      } else {
+        setProfile(null);
+      }
+    } catch {
+      setProfile(null);
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    if (!initial) refresh();
+    if (!initial) {
+      void refresh();
+    }
   }, [initial, refresh]);
 
   return { profile, loading, lastUpdated, refresh, setProfile };

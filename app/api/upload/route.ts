@@ -1,8 +1,26 @@
+import fs from "fs/promises";
+import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { getProfile, saveProfile } from "@/lib/profile";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_SIZE = 5 * 1024 * 1024;
+
+const EXT_BY_TYPE: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
+
+async function writeProfilePhoto(bytes: ArrayBuffer, mime: string): Promise<string> {
+  const ext = EXT_BY_TYPE[mime] ?? "jpg";
+  const filename = `profile-photo.${ext}`;
+  const publicDir = path.join(process.cwd(), "public");
+  await fs.mkdir(publicDir, { recursive: true });
+  await fs.writeFile(path.join(publicDir, filename), Buffer.from(bytes));
+  return `/${filename}`;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     const bytes = await file.arrayBuffer();
-    const photo = `data:${file.type};base64,${Buffer.from(bytes).toString("base64")}`;
+    const photo = await writeProfilePhoto(bytes, file.type);
 
     const profile = await getProfile();
     profile.photo = photo;

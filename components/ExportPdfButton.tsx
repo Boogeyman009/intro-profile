@@ -51,6 +51,16 @@ export default function ExportPdfButton({
     doc.setFontSize(9);
     y = wrapText(doc, profile.summary, margin, y, contentWidth, 4.5) + 4;
 
+    if (profile.keywords?.length) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text("CORE COMPETENCIES", margin, y);
+      y += 5;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      y = wrapText(doc, profile.keywords.join(", "), margin, y, contentWidth, 4.2) + 4;
+    }
+
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.text("WORK EXPERIENCE", margin, y);
