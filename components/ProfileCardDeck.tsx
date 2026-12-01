@@ -35,7 +35,15 @@ export default function ProfileCardDeck({ profile }: { profile: Profile }) {
   const [spin, setSpin] = useState(0);
   const [active, setActive] = useState<SectionId | null>(null);
   const [autoSpin, setAutoSpin] = useState(true);
-  const drag = useRef({ active: false, startX: 0, startY: 0, startSpin: 0, pointerId: -1, moved: false });
+  const drag = useRef({
+    active: false,
+    startX: 0,
+    startY: 0,
+    startSpin: 0,
+    pointerId: -1,
+    moved: false,
+    axis: null as null | "x" | "y",
+  });
 
   const nodes = useMemo(() => NODES, []);
 
@@ -129,21 +137,38 @@ export default function ProfileCardDeck({ profile }: { profile: Profile }) {
       startSpin: spin,
       pointerId: e.pointerId,
       moved: false,
+      axis: null,
     };
     setAutoSpin(false);
     const el = e.currentTarget as HTMLElement;
     el.focus({ preventScroll: true });
-    el.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag.current.active || drag.current.pointerId !== e.pointerId) return;
     const deltaX = e.clientX - drag.current.startX;
     const deltaY = e.clientY - drag.current.startY;
-    if (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) drag.current.moved = true;
-    if (Math.abs(deltaX) >= Math.abs(deltaY)) {
-      setSpin(drag.current.startSpin + deltaX * 0.45);
+    const el = e.currentTarget as HTMLElement;
+
+    if (!drag.current.axis) {
+      if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) return;
+      if (Math.abs(deltaY) > Math.abs(deltaX) * 1.1) {
+        drag.current.active = false;
+        drag.current.axis = "y";
+        return;
+      }
+      drag.current.axis = "x";
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
     }
+
+    if (drag.current.axis !== "x") return;
+
+    if (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) drag.current.moved = true;
+    setSpin(drag.current.startSpin + deltaX * 0.45);
   };
 
   const onPointerUp = (e: React.PointerEvent) => {

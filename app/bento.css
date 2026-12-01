@@ -200,6 +200,10 @@ html:has(.bento-page) body {
   overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 0.15rem 0.25rem;
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
@@ -1154,7 +1158,7 @@ html:has(.bento-page) body {
   flex: 1;
   min-height: 480px;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   overflow: visible;
   border: none;
@@ -1305,7 +1309,7 @@ html:has(.bento-page) body {
 .profile-globe__node {
   position: absolute;
   z-index: 8;
-  touch-action: none;
+  touch-action: pan-y;
   left: calc(var(--node-w) / -2);
   top: calc(var(--node-h) / -2);
   width: var(--node-w);

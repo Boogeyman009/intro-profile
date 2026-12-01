@@ -21,8 +21,11 @@ Write-Host ">> Production build..."
 npm run build
 
 Write-Host ">> Starting next start on :80..."
-Start-Process -FilePath "npx" -ArgumentList "next","start","-H","0.0.0.0","-p","80" -WorkingDirectory $ProjectRoot -WindowStyle Hidden
-Start-Sleep -Seconds 3
+$nodeExe = "C:\Program Files\nodejs\node.exe"
+$nextCli = Join-Path $ProjectRoot "node_modules\next\dist\bin\next"
+if (-not (Test-Path $nextCli)) { throw "Next.js CLI not found. Run npm install first." }
+Start-Process -FilePath $nodeExe -ArgumentList "`"$nextCli`"","start","-H","0.0.0.0","-p","80" -WorkingDirectory $ProjectRoot -WindowStyle Hidden
+Start-Sleep -Seconds 5
 
 $homeCode = (curl.exe -s -o NUL -w "%{http_code}" http://127.0.0.1:80/)
 $photoCode = (curl.exe -s -o NUL -w "%{http_code}" http://127.0.0.1:80/api/photo)
