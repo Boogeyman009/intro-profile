@@ -36,6 +36,14 @@ const nextConfig = {
       },
     ];
   },
+
+  async rewrites() {
+    return [
+      { source: "/profile-photo.png", destination: "/api/photo" },
+      { source: "/profile-photo.jpg", destination: "/api/photo" },
+      { source: "/profile-photo.webp", destination: "/api/photo" },
+    ];
+  },
 };
 
 module.exports = nextConfig;

@@ -43,10 +43,11 @@ export async function POST(request: NextRequest) {
     const photo = await writeProfilePhoto(bytes, file.type);
 
     const profile = await getProfile();
-    profile.photo = photo;
+    const photoUrl = "/api/photo";
+    profile.photo = photoUrl;
     await saveProfile(profile);
 
-    return NextResponse.json({ success: true, photo });
+    return NextResponse.json({ success: true, photo: photoUrl });
   } catch {
     return NextResponse.json({ error: "Upload failed" }, { status: 500 });
   }

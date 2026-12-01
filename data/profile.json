@@ -6,7 +6,7 @@
   "phone": "+91 82711-77009",
   "location": "Jharkhand, India",
   "linkedin": "https://linkedin.com/in/mtudu",
-  "photo": "/profile-photo.png",
+  "photo": "/api/photo",
   "stats": [
     {
       "id": "1",
