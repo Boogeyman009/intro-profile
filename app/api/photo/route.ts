@@ -3,6 +3,9 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { getProfile } from "@/lib/profile";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const PHOTO_FILES = ["profile-photo.png", "profile-photo.jpg", "profile-photo.webp", "profile-photo.gif"];
 
 const MIME: Record<string, string> = {
